@@ -1,0 +1,6 @@
+La franchise est la somme qui reste à la charge de l'assuré lors de l'indemnisation d'un sinistre, quel que soit le montant du dommage.
+Elle peut être fixe (un montant défini au contrat) ou proportionnelle (un pourcentage du montant du sinistre).
+Une exclusion de garantie est un événement ou une situation pour lesquels l'assureur ne verse aucune indemnisation, même si le sinistre entre dans le champ général du contrat.
+Les exclusions courantes concernent la faute intentionnelle de l'assuré, la conduite sans permis valide, l'usage professionnel d'un bien assuré à titre personnel, ou l'absence d'entretien manifeste.
+Certaines exclusions peuvent être levées moyennant une option ou une surprime, selon les conditions générales du contrat.
+Il est recommandé de toujours vérifier les conditions générales et particulières du contrat pour connaître précisément les exclusions applicables.

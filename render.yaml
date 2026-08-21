@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rag-assurance-chatbot
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: OPENAI_API_KEY
+        sync: false          # à définir manuellement dans le dashboard Render
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://rag-assurance-chatbot.onrender.com
+      - key: DATABASE_URL
+        value: sqlite:////app/data/app.db
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "20"

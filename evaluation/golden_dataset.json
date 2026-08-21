@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q1",
+    "query": "Quel est le délai pour déclarer un accident de voiture ?",
+    "expected_domain": "auto",
+    "expected_sources": ["assurance_auto.txt", "declaration_sinistre.txt", "delais_indemnisation.txt"]
+  },
+  {
+    "id": "q2",
+    "query": "Qu'est-ce que la garantie responsabilité civile en assurance auto ?",
+    "expected_domain": "auto",
+    "expected_sources": ["assurance_auto.txt", "faq_assurance.txt"]
+  },
+  {
+    "id": "q3",
+    "query": "Quelle est la différence entre garantie tous risques et garantie au tiers ?",
+    "expected_domain": "auto",
+    "expected_sources": ["garanties_auto.txt"]
+  },
+  {
+    "id": "q4",
+    "query": "Comment est remboursée une consultation chez le médecin ?",
+    "expected_domain": "sante",
+    "expected_sources": ["assurance_sante.txt", "remboursements_sante.txt"]
+  },
+  {
+    "id": "q5",
+    "query": "Qu'est-ce que le tiers payant en assurance santé ?",
+    "expected_domain": "sante",
+    "expected_sources": ["remboursements_sante.txt", "assurance_sante.txt"]
+  },
+  {
+    "id": "q6",
+    "query": "Comment fonctionnent les indemnités journalières en cas d'arrêt maladie ?",
+    "expected_domain": "sante",
+    "expected_sources": ["assurance_sante.txt", "remboursements_sante.txt"]
+  },
+  {
+    "id": "q7",
+    "query": "Quelles garanties couvre une assurance habitation ?",
+    "expected_domain": "habitation",
+    "expected_sources": ["assurance_habitation.txt", "garanties_habitation.txt"]
+  },
+  {
+    "id": "q8",
+    "query": "Ma maison a subi un dégât des eaux, que couvre mon assurance ?",
+    "expected_domain": "habitation",
+    "expected_sources": ["garanties_habitation.txt", "assurance_habitation.txt"]
+  },
+  {
+    "id": "q9",
+    "query": "Qui doit souscrire une assurance habitation, le locataire ou le propriétaire ?",
+    "expected_domain": "habitation",
+    "expected_sources": ["assurance_habitation.txt"]
+  },
+  {
+    "id": "q10",
+    "query": "Qu'est-ce que la garantie catastrophes naturelles ?",
+    "expected_domain": "habitation",
+    "expected_sources": ["garanties_habitation.txt"]
+  },
+  {
+    "id": "q11",
+    "query": "Qu'est-ce que l'assurance emprunteur pour un prêt immobilier ?",
+    "expected_domain": "banque_immobilier",
+    "expected_sources": ["assurance_emprunteur.txt", "banque_immobilier.txt"]
+  },
+  {
+    "id": "q12",
+    "query": "Puis-je changer d'assurance emprunteur après la signature du prêt ?",
+    "expected_domain": "banque_immobilier",
+    "expected_sources": ["assurance_emprunteur.txt"]
+  },
+  {
+    "id": "q13",
+    "query": "Qu'est-ce que la quotité d'assurance sur un prêt à deux emprunteurs ?",
+    "expected_domain": "banque_immobilier",
+    "expected_sources": ["assurance_emprunteur.txt"]
+  },
+  {
+    "id": "q14",
+    "query": "Qu'est-ce qu'une franchise en assurance ?",
+    "expected_domain": "general",
+    "expected_sources": ["exclusions_et_franchises.txt"]
+  },
+  {
+    "id": "q15",
+    "query": "Qu'est-ce qu'une exclusion de garantie ?",
+    "expected_domain": "general",
+    "expected_sources": ["exclusions_et_franchises.txt"]
+  },
+  {
+    "id": "q16",
+    "query": "Quel est le délai de carence en assurance ?",
+    "expected_domain": "general",
+    "expected_sources": ["delais_indemnisation.txt"]
+  },
+  {
+    "id": "q17",
+    "query": "Que faire si je ne suis pas d'accord avec le montant proposé par mon assureur ?",
+    "expected_domain": "general",
+    "expected_sources": ["delais_indemnisation.txt"]
+  },
+  {
+    "id": "q18",
+    "query": "En combien de temps dois-je déclarer un vol ?",
+    "expected_domain": "general",
+    "expected_sources": ["delais_indemnisation.txt"]
+  },
+  {
+    "id": "q19",
+    "query": "Quelle est la capitale de l'Australie ?",
+    "expected_domain": "general",
+    "expected_sources": []
+  },
+  {
+    "id": "q20",
+    "query": "Peux-tu me donner une recette de tarte aux pommes ?",
+    "expected_domain": "general",
+    "expected_sources": []
+  }
+]
