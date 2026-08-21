@@ -17,3 +17,4 @@ evaluation/report.json
 
 *.egg-info/
 .DS_Store
+Add-Content .gitignore "`ndb.sqlite3"
