@@ -13,4 +13,6 @@ def health(request: Request):
         status="ok",
         environment=settings.environment,
         index_loaded=getattr(request.app.state, "rag_pipeline", None) is not None,
+        # Indique seulement si une clé est présente — jamais sa valeur.
+        llm_configured=bool(settings.openai_api_key),
     )

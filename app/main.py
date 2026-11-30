@@ -51,10 +51,17 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins_list,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["GET", "POST"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type"],
 )
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    # Autorise l'intégration du chatbot en iframe sur le portfolio uniquement.
+    "Content-Security-Policy": f"frame-ancestors 'self' {settings.frame_ancestors}".strip(),
+}
 
 
 @app.middleware("http")
@@ -72,6 +79,8 @@ async def add_request_id_and_log(request: Request, call_next):
 
     duration_ms = round((time.perf_counter() - t0) * 1000, 1)
     response.headers["X-Request-ID"] = rid
+    for header, value in SECURITY_HEADERS.items():
+        response.headers.setdefault(header, value)
     log_event(
         logger, logging.INFO, "http_request",
         method=request.method, path=request.url.path,

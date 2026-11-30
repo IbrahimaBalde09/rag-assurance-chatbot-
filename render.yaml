@@ -5,18 +5,28 @@ services:
     plan: free
     region: frankfurt
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: DEBUG
         value: "False"
+      # Secret : saisi une seule fois dans le dashboard Render, jamais dans le dépôt.
       - key: OPENAI_API_KEY
-        sync: false          # à définir manuellement dans le dashboard Render
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: ALLOWED_ORIGINS
         value: https://rag-assurance-chatbot.onrender.com
+      - key: FRAME_ANCESTORS
+        value: https://portfolio-ibrahima-three.vercel.app
       - key: DATABASE_URL
         value: sqlite:////app/data/app.db
       - key: RATE_LIMIT_PER_MINUTE
-        value: "20"
+        value: "10"
+      - key: RATE_LIMIT_PER_DAY
+        value: "60"
+      - key: DAILY_REQUEST_LIMIT
+        value: "400"
+      - key: LLM_MAX_TOKENS
+        value: "700"

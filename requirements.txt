@@ -6,7 +6,7 @@ slowapi==0.1.9
 sqlalchemy==2.0.36
 openai==1.59.6
 python-dotenv==1.0.1
-sentence-transformers==3.3.1
+fastembed==0.5.1
 numpy==1.26.4
 tiktoken==0.8.0
 fastapi==0.115.6

@@ -90,7 +90,10 @@ function addMessage(role, text, { domain, usedContext, isError } = {}) {
       sources.forEach((src) => {
         const pill = document.createElement("span");
         pill.className = "source-pill";
-        pill.innerHTML = `${ICON_FILE}<span>${src}</span>`;
+        pill.innerHTML = ICON_FILE;
+        const name = document.createElement("span");
+        name.textContent = src; // texte produit par le LLM : jamais injecté en HTML
+        pill.appendChild(name);
         footer.appendChild(pill);
       });
 
@@ -145,14 +148,30 @@ function showTyping() {
   typing.className = "typing";
   typing.innerHTML = "<span></span><span></span><span></span>";
 
+  // Hébergement gratuit : le serveur peut être en veille, le 1er appel prend ~30-50 s.
+  const slowHint = document.createElement("div");
+  slowHint.className = "slow-hint";
+  slowHint.textContent = "Le serveur de démo se réveille, cela peut prendre jusqu'à une minute…";
+  slowHint.hidden = true;
+  row._slowTimer = setTimeout(() => { slowHint.hidden = false; }, 6000);
+
+  const col = document.createElement("div");
+  col.className = "msg-stack";
+  col.appendChild(typing);
+  col.appendChild(slowHint);
+
   row.appendChild(avatar);
-  row.appendChild(typing);
+  row.appendChild(col);
   chatWindow.appendChild(row);
   chatWindow.scrollTop = chatWindow.scrollHeight;
 }
 
 function hideTyping() {
-  document.getElementById("typing-row")?.remove();
+  const row = document.getElementById("typing-row");
+  if (row) {
+    clearTimeout(row._slowTimer);
+    row.remove();
+  }
 }
 
 async function sendMessage(message) {
@@ -173,7 +192,11 @@ async function sendMessage(message) {
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      addMessage("bot", `Erreur : ${err.detail || res.statusText}`, { isError: true });
+      let msg = err.detail || err.error || res.statusText;
+      if (res.status === 429 && !err.detail) {
+        msg = "Trop de questions en peu de temps — patientez une minute avant de réessayer.";
+      }
+      addMessage("bot", typeof msg === "string" ? msg : "Erreur inattendue.", { isError: true });
       return;
     }
 

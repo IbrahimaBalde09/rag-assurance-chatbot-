@@ -3,9 +3,9 @@ import pickle
 from pathlib import Path
 
 import faiss
-import numpy as np
 import pytest
-from sentence_transformers import SentenceTransformer
+
+from app.rag.embeddings import get_embedder
 
 TEST_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
@@ -26,10 +26,8 @@ def test_vectorstore_dir(tmp_path_factory) -> Path:
     """Construit un petit index FAISS de test, une seule fois par session."""
     vectorstore_dir = tmp_path_factory.mktemp("vectorstore")
 
-    model = SentenceTransformer(TEST_EMBEDDING_MODEL)
     texts = [c["text"] for c in SAMPLE_CHUNKS]
-    embeddings = model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
-    embeddings = np.array(embeddings, dtype=np.float32)
+    embeddings = get_embedder(TEST_EMBEDDING_MODEL).encode(texts)
 
     index = faiss.IndexFlatIP(embeddings.shape[1])
     index.add(embeddings)
