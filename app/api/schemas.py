@@ -26,3 +26,4 @@ class HealthResponse(BaseModel):
     status: str
     environment: str
     index_loaded: bool
+    llm_configured: bool

@@ -1,10 +1,10 @@
-"""Retriever vectoriel basé sur FAISS + sentence-transformers."""
+"""Retriever vectoriel basé sur FAISS + embeddings ONNX (fastembed)."""
 import pickle
 from pathlib import Path
 
 import faiss
-import numpy as np
-from sentence_transformers import SentenceTransformer
+
+from app.rag.embeddings import get_embedder
 
 
 class Retriever:
@@ -18,15 +18,14 @@ class Retriever:
                 "Lancez d'abord : python -m ingestion.build_index"
             )
 
-        self.model = SentenceTransformer(embedding_model)
+        self.embedder = get_embedder(embedding_model)
         self.index = faiss.read_index(str(index_path))
 
         with open(documents_path, "rb") as f:
             self.documents = pickle.load(f)
 
     def search(self, query: str, domain: str = "general", top_k: int = 5) -> list[dict]:
-        query_embedding = self.model.encode([query], convert_to_numpy=True, normalize_embeddings=True)
-        query_embedding = np.array(query_embedding, dtype=np.float32)
+        query_embedding = self.embedder.encode([query])
 
         # On récupère plus large puis on filtre par domaine, pour ne pas
         # perdre de bons résultats simplement parce que le top-k brut est

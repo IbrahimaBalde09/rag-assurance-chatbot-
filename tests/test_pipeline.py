@@ -56,3 +56,36 @@ async def test_pipeline_result_contains_metrics(pipeline):
     assert "retrieval_ms" in result["metrics"]
     assert "generation_ms" in result["metrics"]
     assert result["metrics"]["total_tokens"] in (20, 42)
+
+
+def test_retrieval_query_enriches_short_follow_up():
+    history = [
+        {"role": "user", "content": "Que couvre l'assurance habitation ?"},
+        {"role": "assistant", "content": "Elle couvre..."},
+    ]
+    q = RAGPipeline.build_retrieval_query("Et pour un locataire ?", history)
+    assert q == "Que couvre l'assurance habitation ? Et pour un locataire ?"
+
+
+def test_retrieval_query_unchanged_without_history():
+    assert RAGPipeline.build_retrieval_query("Et pour un locataire ?", []) == "Et pour un locataire ?"
+
+
+@pytest.mark.asyncio
+async def test_pipeline_passes_history_to_generator(pipeline):
+    history = [
+        {"role": "user", "content": "Quel délai pour déclarer un accident de voiture ?"},
+        {"role": "assistant", "content": "Cinq jours ouvrés."},
+    ]
+    await pipeline.run("Et en cas de vol ?", history=history)
+    called = pipeline.generator.generate_with_context.await_args or pipeline.generator.generate_general.await_args
+    assert called.kwargs["history"] == history
+
+
+@pytest.mark.asyncio
+async def test_generator_without_key_raises_clean_error():
+    from app.rag.generator import LLMUnavailableError, ResponseGenerator
+
+    gen = ResponseGenerator(api_key="", model="gpt-4o-mini")
+    with pytest.raises(LLMUnavailableError):
+        await gen.generate_general("Bonjour", "general")

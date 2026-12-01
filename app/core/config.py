@@ -25,12 +25,22 @@ class Settings(BaseSettings):
     secret_key: str = Field(default="unsafe-dev-key-change-me")
     allowed_origins: str = Field(default="http://localhost:8000,http://127.0.0.1:8000")
     rate_limit_per_minute: int = Field(default=20)
+    # Origines autorisées à intégrer l'app en iframe (ex: le portfolio), séparées par des espaces.
+    frame_ancestors: str = Field(default="")
+    # Protection du budget OpenAI sur une démo publique : limite par IP et
+    # plafond global de requêtes LLM par jour (remis à zéro à minuit UTC).
+    rate_limit_per_day: int = Field(default=60)
+    daily_request_limit: int = Field(default=400)
 
     # --- OpenAI ---
     openai_api_key: str = Field(default="")
     llm_model: str = Field(default="gpt-4o-mini")
     llm_temperature_context: float = Field(default=0.1)
     llm_temperature_general: float = Field(default=0.3)
+    llm_max_tokens: int = Field(default=700)
+    llm_timeout_seconds: float = Field(default=30.0)
+    # Nombre d'échanges précédents réinjectés dans le prompt (mémoire conversationnelle)
+    history_turns: int = Field(default=3)
 
     # --- Base de données (historique des conversations) ---
     database_url: str = Field(default=f"sqlite:///{BASE_DIR / 'data' / 'app.db'}")

@@ -14,12 +14,11 @@ import time
 from pathlib import Path
 
 import faiss
-import numpy as np
-from sentence_transformers import SentenceTransformer
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from app.core.config import get_settings  # noqa: E402
+from app.rag.embeddings import get_embedder  # noqa: E402
 from ingestion.loader import load_txt_documents  # noqa: E402
 from ingestion.splitter import split_documents  # noqa: E402
 
@@ -71,10 +70,8 @@ def build_index() -> dict:
     with open(settings.processed_data_dir / "chunks.json", "w", encoding="utf-8") as f:
         json.dump(enriched_chunks, f, ensure_ascii=False, indent=2)
 
-    model = SentenceTransformer(settings.embedding_model)
     texts = [c["text"] for c in enriched_chunks]
-    embeddings = model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
-    embeddings = np.array(embeddings, dtype=np.float32)
+    embeddings = get_embedder(settings.embedding_model).encode(texts)
 
     dimension = embeddings.shape[1]
     index = faiss.IndexFlatIP(dimension)
